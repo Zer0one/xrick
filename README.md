@@ -1,3 +1,8 @@
+> **Zer0one fork.** This is a fork of [zpqrtbnk/xrick](https://github.com/zpqrtbnk/xrick).
+> Goal: make the standalone Rick Dangerous II build play level 5 (the final level),
+> which upstream stops at with a red border. See [ROADMAP.md](ROADMAP.md) and
+> [CHANGELOG.md](CHANGELOG.md). The upstream README follows unchanged.
+
 # Remember Rick Dangerous?
 
 Way before Lara Croft, back in the 1980's and early 1990's, Rick Dangerous was the Indiana Jones of computer games, running away from rolling rocks, avoiding traps, from South America to a futuristic missile base via Egypt and the Schwarzendumpf castle.

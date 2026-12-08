@@ -11,3 +11,6 @@ x64/
 __pycache__/
 # all build output, never sources: build.sh (build/win, build/web), the WSL Makefile (build/wsl)
 /build/
+
+# local notes, original disk dumps, test output (never committed)
+.local/
