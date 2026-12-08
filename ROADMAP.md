@@ -37,26 +37,31 @@ wrong.
 
 ## Tasks
 
-- [ ] Put the original ST dump in `.local/` and extract demo, packed level and depacked
+- [x] Put the original ST dump in `.local/` and extract demo, packed level and depacked
       image for map 5; check sizes and checksums against the xrick2-libretro reference.
-- [ ] `dat_rd2_demo.c` / `include/rd2/dat_rd2_demo.h`: add `rd2_demo_map5`, extend
+- [x] `dat_rd2_demo.c` / `include/rd2/dat_rd2_demo.h`: add `rd2_demo_map5`, extend
       `rd2_demo[]` to 5 entries.
-- [ ] `dat_rd2_levelimg.c` / `include/rd2/dat_rd2_levelimg.h`: add `rd2_levelimg_map5`
+- [x] `dat_rd2_levelimg.c` / `include/rd2/dat_rd2_levelimg.h`: add `rd2_levelimg_map5`
       and `rd2_stage1_map5[38400]`, extend `rd2_levelimg[]`, `rd2_stage1[]` and
-      `rd2_stage1_size[]` to 5 entries; update the header comment (submap and
-      monster-type counts for map 5).
-- [ ] Keep the generated-file headers honest: note that map 5 comes from the original ST
+      `rd2_stage1_size[]` to 5 entries; the header comment notes where map 5 comes from.
+- [ ] Add map 5's submap and monster-type counts to that header comment (upstream derives
+      them with kb2 tools that are not in this repository; informational only).
+- [x] Keep the generated-file headers honest: note that map 5 comes from the original ST
       disk (the upstream generators `kb2/gen_rd2_*.py` are not in this repository);
       add a small script under `tools/` that regenerates the map 5 arrays from the dump.
-- [ ] `rd2_load.c`: remove the `rd2_sys_hang_red()` call for map 5 and let `d0 == 4`
+- [x] `rd2_load.c`: remove the `rd2_sys_hang_red()` call for map 5 and let `d0 == 4`
       take the same path as maps 1-4; update the comment.
-- [ ] `dat_rd2_script.c` / `rd2_demo.c`: check how `rd2_demo_scripts[]` (4 entries,
+- [x] `dat_rd2_script.c` / `rd2_demo.c`: check how `rd2_demo_scripts[]` (4 entries,
       indexed by map - 1) is read at map 5; add a `{ 0, NULL }` entry if it is indexed
-      there, so demo mode ends cleanly.
-- [ ] Check other per-map tables for a fifth entry (program tables such as `$144cc`
+      there, so demo mode ends cleanly. Done: `demo_enterSegment()` already ends the demo
+      for an index past the table, no change needed.
+- [x] Check other per-map tables for a fifth entry (program tables such as `$144cc`
       come from the original program and should already cover map 5; tile attributes
-      note a map 5 case in `rd2_tileattr.h`).
-- [ ] Build the SDL3 standalone (`build.sh` / Makefile) on macOS arm64.
+      note a map 5 case in `rd2_tileattr.h`). Done: the engine reads them from the
+      original program in emulated RAM and already branches on map 5; no change needed.
+- [x] Build the SDL3 standalone (`build.sh` / Makefile) on macOS arm64.
+- [x] Launch check: `RD2_FORCE_MAP=5` (attract demo on map 5) loads and draws map 5 and
+      the demo plays it (frames dumped with `RD2_SHOT`).
 - [ ] Play test: reach map 5 (end of map 4, or a debug start at map 5), confirm intro,
       level graphics, monsters, exit and ending; compare with the original in Hatari.
 - [ ] Update README and CHANGELOG with the result.

@@ -20,8 +20,9 @@ extern const U8 rd2_demo_map1[RD2_DEMO_BYTES];
 extern const U8 rd2_demo_map2[RD2_DEMO_BYTES];
 extern const U8 rd2_demo_map3[RD2_DEMO_BYTES];
 extern const U8 rd2_demo_map4[RD2_DEMO_BYTES];
+extern const U8 rd2_demo_map5[RD2_DEMO_BYTES];   /* original ST disk, tools/gen_rd2_map5.py */
 
-extern const U8 * const rd2_demo[4]; /* index 0..3 = map 1..4; map 3 (index 2) is reconstructed, see above */
+extern const U8 * const rd2_demo[5]; /* index 0..4 = map 1..5; map 3 (index 2) is reconstructed, see above */
 
 #endif /* _DAT_RD2_DEMO_H */
 

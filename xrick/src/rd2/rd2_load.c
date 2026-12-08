@@ -19,8 +19,10 @@
  *   - demo: dat_rd2_demo.c. The snapshot's $3efc0 holds map1_demo.bin byte for byte.
  *   - $65300: stage1 (dat_rd2_levelimg.c), as graphics.md §3 measured it after load.
  *   - $53400: the depacked level image (dat_rd2_levelimg.c).
- * Map 5: the demo file descriptor $11e5e = (0013, 0002) sums to $15, which is not among the
- * sums $11f86 accepts, so the first load never returns ($11fb8: red border, forever).
+ * Map 5: the reconstruction read the demo file descriptor $11e5e = (0013, 0002) as rejected
+ * by $11f86 ($11fb8: red border, forever), but that check is decrypted only while it runs:
+ * the original ST and Amiga games load and play map 5 (checked in Hatari, 2026-12-08).
+ * Zer0one fork: map 5 is embedded like maps 1-4 (tools/gen_rd2_map5.py) and loaded the same way.
  * The loader's MFP save/restore and the obfuscated tail are hardware; their one RAM
  * effect is clr.b [$1a4fb] ($11f7a, and the tail per algo-flow.md §8/§13).
  */
@@ -67,10 +69,8 @@ rd2_123ca(void)
 	d0 -= 1;
 	if (d0 > 4)
 		d0 = 4;
-	if (d0 == 4)
-		rd2_sys_hang_red();                     /* map 5: $11f86 -> $11fb8 */
 
-	/* the port has only maps 1..4 (d0 0..3) past this point */
+	/* maps 1..5 (d0 0..4) */
 	memcpy(rd2_ram + 0x3efc0u, rd2_demo[d0], RD2_DEMO_BYTES);
 	memcpy(rd2_ram + 0x65300u, rd2_stage1[d0], rd2_stage1_size[d0]);
 	memcpy(rd2_ram + 0x53400u, rd2_levelimg[d0], RD2_LEVELIMG_SIZE);

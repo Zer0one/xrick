@@ -2,6 +2,13 @@
 > Goal: make the standalone Rick Dangerous II build play level 5 (the final level),
 > which upstream stops at with a red border. See [ROADMAP.md](ROADMAP.md) and
 > [CHANGELOG.md](CHANGELOG.md). The upstream README follows unchanged.
+>
+> Map 5 is embedded like maps 1-4, in `xrick/src/rd2/dat_rd2_demo.c` and
+> `dat_rd2_levelimg.c`, and loaded the same way. Its arrays are generated from an
+> original Atari ST disk image by `tools/gen_rd2_map5.py` (the image is never committed):
+>
+>     python3 tools/gen_rd2_map5.py .local/rd2_st.img          # regenerate
+>     python3 tools/gen_rd2_map5.py .local/rd2_st.img --check  # verify only
 
 # Remember Rick Dangerous?
 
